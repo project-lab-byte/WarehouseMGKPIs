@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "data_ref": "2026-12-14",
+    "gerado_em": "2026-12-16T20:27:42",
+    "versao_regras": "0.1",
+    "tarifa_m3": 14.68,
+    "iss_pct": 0.0
+  },
+  "dados": {
+    "data_foto": "2026-12-14",
+    "itens": 3176,
+    "pos": 373,
+    "unidades": 395173.0,
+    "estagios": [
+      {
+        "estagio": "Pre-shipment",
+        "itens": 1167,
+        "unidades": 142703.0,
+        "pos": 211
+      },
+      {
+        "estagio": "In transit",
+        "itens": 1100,
+        "unidades": 110324.0,
+        "pos": 140
+      },
+      {
+        "estagio": "At port",
+        "itens": 458,
+        "unidades": 57740.0,
+        "pos": 71
+      },
+      {
+        "estagio": "Customs (DI filed)",
+        "itens": 425,
+        "unidades": 75498.0,
+        "pos": 81
+      },
+      {
+        "estagio": "Released",
+        "itens": 23,
+        "unidades": 3668.0,
+        "pos": 9
+      },
+      {
+        "estagio": "Picked up",
+        "itens": 3,
+        "unidades": 5240.0,
+        "pos": 2
+      }
+    ],
+    "previsao_semanal": [
+      {
+        "semana": "2026-W51",
+        "itens": 645,
+        "unidades": 100475.0,
+        "por_centro": {
+          "After-sales": 62662.0,
+          "Midea Carrier Stores": 29693.0,
+          "e-Commerce": 8120.0
+        }
+      },
+      {
+        "semana": "2026-W52",
+        "itens": 175,
+        "unidades": 21577.0,
+        "por_centro": {
+          "After-sales": 17326.0,
+          "Midea Carrier Stores": 3291.0,
+          "e-Commerce": 960.0
+        }
+      },
+      {
+        "semana": "2026-W53",
+        "itens": 314,
+        "unidades": 26129.0,
+        "por_centro": {
+          "After-sales": 23498.0,
+          "Midea Carrier Stores": 2631.0
+        }
+      },
+      {
+        "semana": "2027-W01",
+        "itens": 332,
+        "unidades": 33070.0,
+        "por_centro": {
+          "After-sales": 19975.0,
+          "Midea Carrier Stores": 5310.0,
+          "e-Commerce": 7785.0
+        }
+      },
+      {
+        "semana": "2027-W02",
+        "itens": 7,
+        "unidades": 1390.0,
+        "por_centro": {
+          "After-sales": 190.0,
+          "e-Commerce": 1200.0
+        }
+      },
+      {
+        "semana": "2027-W03",
+        "itens": 307,
+        "unidades": 27048.0,
+        "por_centro": {
+          "After-sales": 13033.0,
+          "Midea Carrier Stores": 8107.0,
+          "e-Commerce": 5908.0
+        }
+      },
+      {
+        "semana": "2027-W04",
+        "itens": 190,
+        "unidades": 15048.0,
+        "por_centro": {
+          "After-sales": 10389.0,
+          "Midea Carrier Stores": 4419.0,
+          "e-Commerce": 240.0
+        }
+      },
+      {
+        "semana": "2027-W05",
+        "itens": 140,
+        "unidades": 20812.0,
+        "por_centro": {
+          "After-sales": 6556.0,
+          "Midea Carrier Stores": 1556.0,
+          "e-Commerce": 12700.0
+        }
+      },
+      {
+        "semana": "2027-W06",
+        "itens": 65,
+        "unidades": 4737.0,
+        "por_centro": {
+          "After-sales": 2854.0,
+          "Midea Carrier Stores": 113.0,
+          "e-Commerce": 1770.0
+        }
+      },
+      {
+        "semana": "2027-W07",
+        "itens": 34,
+        "unidades": 7515.0,
+        "por_centro": {
+          "After-sales": 770.0,
+          "e-Commerce": 6745.0
+        }
+      },
+      {
+        "semana": "2027-W08",
+        "itens": 93,
+        "unidades": 11292.0,
+        "por_centro": {
+          "After-sales": 8769.0,
+          "Midea Carrier Stores": 200.0,
+          "e-Commerce": 2323.0
+        }
+      },
+      {
+        "semana": "2027-W09",
+        "itens": 25,
+        "unidades": 9415.0,
+        "por_centro": {
+          "After-sales": 164.0,
+          "Midea Carrier Stores": 694.0,
+          "e-Commerce": 8557.0
+        }
+      }
+    ],
+    "atrasados": {
+      "itens": 78,
+      "unidades": 14083.0
+    },
+    "sem_data": {
+      "itens": 228,
+      "unidades": 14089.0
+    },
+    "modal": {
+      "MA": 2992,
+      "TA": 158,
+      "N/A": 26
+    }
+  }
+}

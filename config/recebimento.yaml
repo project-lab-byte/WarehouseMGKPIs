@@ -1,0 +1,30 @@
+# Regras editáveis dos KPIs de Recebimento. Itens marcados "A VALIDAR" ainda dependem do time.
+versao_regras: "0.1"
+
+custo:
+  tarifa_m3: 14.68          # R$ por m³ (produtos e peças), sem ISS
+  iss_pct: 0                # A VALIDAR: % de ISS a somar à tarifa (0 = sem ISS)
+
+cubagem:
+  lado_min_mm: 5            # lado menor que isso = medida não preenchida (WMS usa 1 × 1 × 1)
+  lado_max_mm: 5000         # lado maior que isso = valor impossível (ex.: 9.999.999)
+
+# Centros do CD Extrema (rótulos do dashboard em inglês)
+centros_cd:
+  B123: "e-Commerce"
+  B158: "Midea Carrier Stores"
+  B179: "After-sales"
+
+# Centro de importação → centro nacional do mesmo negócio (A VALIDAR com o time)
+centros_importacao:
+  B124: B123
+  B159: B158
+  B180: B179
+
+# UF da chave de acesso (2 primeiros dígitos) → origem das transferências
+origem_por_uf:
+  "13": "Manaus"
+  "43": "Canoas"
+
+aging_faixas: [7, 30, 90]   # dias em trânsito: 0–7, 8–30, 31–90, >90
+semanas_previsao: 12        # semanas à frente na previsão de importação

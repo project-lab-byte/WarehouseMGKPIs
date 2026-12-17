@@ -1,0 +1,18 @@
+{
+  "name": "warehouse-mg-kpis-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-data.mjs",
+    "dev": "nuxt dev",
+    "prebuild": "node scripts/sync-data.mjs",
+    "build": "nuxt build",
+    "pregenerate": "node scripts/sync-data.mjs",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "chart.js": "4.5.1",
+    "chartjs-plugin-datalabels": "2.2.0",
+    "nuxt": "4.7.1"
+  }
+}

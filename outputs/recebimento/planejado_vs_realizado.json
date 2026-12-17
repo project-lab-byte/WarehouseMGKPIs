@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "data_ref": "2026-12-14",
+    "gerado_em": "2026-12-16T20:27:42",
+    "versao_regras": "0.1",
+    "tarifa_m3": 14.68,
+    "iss_pct": 0.0
+  },
+  "dados": {
+    "semanas": [
+      {
+        "semana": "2026-W43",
+        "realizado_unidades": 130.0,
+        "realizado_nfs": 1,
+        "planejado_importacao_unidades": null
+      },
+      {
+        "semana": "2026-W50",
+        "realizado_unidades": 7870.0,
+        "realizado_nfs": 1,
+        "planejado_importacao_unidades": null
+      },
+      {
+        "semana": "2026-W51",
+        "realizado_unidades": 1985.0,
+        "realizado_nfs": 28,
+        "planejado_importacao_unidades": null
+      },
+      {
+        "semana": "2026-W52",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 21577.0
+      },
+      {
+        "semana": "2026-W53",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 26129.0
+      },
+      {
+        "semana": "2027-W01",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 33070.0
+      },
+      {
+        "semana": "2027-W02",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 1390.0
+      },
+      {
+        "semana": "2027-W03",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 27048.0
+      },
+      {
+        "semana": "2027-W04",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 15048.0
+      },
+      {
+        "semana": "2027-W05",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 20812.0
+      },
+      {
+        "semana": "2027-W06",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 4737.0
+      },
+      {
+        "semana": "2027-W07",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 7515.0
+      },
+      {
+        "semana": "2027-W08",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 11292.0
+      },
+      {
+        "semana": "2027-W09",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 9415.0
+      },
+      {
+        "semana": "2027-W10",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 11636.0
+      },
+      {
+        "semana": "2027-W11",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 12746.0
+      },
+      {
+        "semana": "2027-W12",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 2810.0
+      },
+      {
+        "semana": "2027-W13",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 19596.0
+      },
+      {
+        "semana": "2027-W14",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 1190.0
+      },
+      {
+        "semana": "2027-W15",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 5604.0
+      },
+      {
+        "semana": "2027-W16",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 640.0
+      },
+      {
+        "semana": "2027-W17",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 14786.0
+      },
+      {
+        "semana": "2027-W18",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 10780.0
+      },
+      {
+        "semana": "2027-W19",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 2979.0
+      },
+      {
+        "semana": "2027-W52",
+        "realizado_unidades": null,
+        "realizado_nfs": null,
+        "planejado_importacao_unidades": 486.0
+      }
+    ],
+    "semanas_com_plano": 22,
+    "fotos_zmm067": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "data_ref": "2026-12-04",
+    "gerado_em": "2026-12-04T16:01:18",
+    "arquivo_origem": "Exportacao_1796405760576.csv",
+    "versao_regras": "1.0",
+    "sla": 2.0
+  },
+  "dados": {
+    "pedidos": 250996,
+    "cancelados": 3094,
+    "taxa": 1.23,
+    "ate_d1_pct": 53.04,
+    "mediana_dias": 1.0,
+    "p90_dias": 6.0,
+    "meses_fora_sla": 3,
+    "meses_fechados": 8,
+    "data_ref": "2026-12-04"
+  }
+}

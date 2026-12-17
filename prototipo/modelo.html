@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancelamentos WMS Prévia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: painel gerencial para gerência e diretoria, tom de mesa de gráficos de jornal financeiro
+   IDEA o quadro de indicadores do CD: um número grande, a régua do SLA, o detalhe abaixo
+   PICTURE taxa mensal de cancelamento em barras contra a linha do SLA de 2%, meses fora da meta em vermelho
+   COLOUR paleta do frontend do Rafa: azul-marinho #343D59 nas barras, azul #4285F4 no destaque; vermelho só para fora do SLA
+   TYPE Space Grotesk 700 nos títulos e números + Inter no texto
+   LAYOUT laptop: bloco marinho 1/3 com o número e o gráfico principal 2/3; abaixo, faixas, canal e motivo, diário e tabela. Celular: empilhado */
+:root{--bg:#ffffff;--ink:#0f1222;--ink2:#5f6470;--rule:#e6e8ee;--axis:#c3c7d1;--navy:#343D59;--barra:#343D59;--navytx:#ffffff;--navy2:#c9cfe6;--blue:#4285F4;--bad:#dc3c3d;--prov:#a9adb8;--panel:#f4f5f8;--r0:#b7d5ff;--r1:#84b9f3;--r2:#4285F4;--r3:#2a64c8;--r4:#1d4796;--r5:#343D59;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){--bg:#0d0f17;--ink:#eceef4;--ink2:#9aa0ae;--rule:#262a36;--axis:#3c4150;--navy:#262d46;--barra:#8f9bc4;--navytx:#ffffff;--navy2:#aab3d6;--blue:#6aa1ff;--bad:#eb6263;--prov:#5c6170;--panel:#161a25;--r0:#dbe9ff;--r1:#b7d5ff;--r2:#84b9f3;--r3:#6aa1ff;--r4:#4285F4;--r5:#2a64c8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0f17;--ink:#eceef4;--ink2:#9aa0ae;--rule:#262a36;--axis:#3c4150;--navy:#262d46;--barra:#8f9bc4;--navytx:#ffffff;--navy2:#aab3d6;--blue:#6aa1ff;--bad:#eb6263;--prov:#5c6170;--panel:#161a25;--r0:#dbe9ff;--r1:#b7d5ff;--r2:#84b9f3;--r3:#6aa1ff;--r4:#4285F4;--r5:#2a64c8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,.big,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+h1{font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:28ch}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--ink2);font-size:14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--rule)}
+.head{padding-bottom:0}
+.prev{display:inline-block;font-size:13px;color:var(--ink2);border:1px solid var(--rule);border-radius:999px;padding:2px 10px;margin-bottom:14px}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);margin-top:20px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.hero{background:var(--navy);color:var(--navytx);padding:28px 28px 24px;display:flex;flex-direction:column;gap:18px}
+.big{font-size:clamp(64px,8vw,104px);font-weight:700;line-height:.9;letter-spacing:-.04em}
+.big small{font-size:.4em;letter-spacing:0}
+.lbl{font-size:14px;line-height:1.35;color:var(--navy2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:auto;border-top:1px solid color-mix(in srgb,var(--navytx) 25%,transparent);padding-top:16px}
+.num{font-size:26px;font-weight:700;line-height:1.1;white-space:nowrap}
+.mainfig{padding:20px 16px 12px 12px;display:flex;flex-direction:column}
+.mainfig .t{padding-left:8px}
+.fig{position:relative;height:340px;margin-top:8px}
+.fig.tall{height:360px}.fig.short{height:300px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.grid2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:18px 16px 12px;background:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden;margin:10px 0 4px}
+.seg button{font:500 14px Inter,system-ui,sans-serif;background:transparent;color:var(--ink);border:0;padding:0 14px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--navytx)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:3.2em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px}
+.bar{height:18px;background:var(--panel);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.row b{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--ink2);margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+.over{color:var(--bad);font-weight:600}
+.tag{font-size:12px;border:1px solid var(--axis);border-radius:999px;padding:1px 8px;color:var(--ink2)}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin-top:8px}
+.files div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
+code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:900px){.first,.grid2,.grid2b{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{padding:22px 18px}.card{padding:14px 10px 8px}th,td{padding:6px 5px}table{font-size:13px}.row{grid-template-columns:3em minmax(0,1fr) 6.5em}}
+</style>
+</head>
+<body>
+<header class="band head"><div class="wrap">
+  <span class="prev">Prévia do dashboard · Chart.js, como no frontend · dados reais agregados</span>
+  <h1 id="titulo">Taxa de cancelamento de pedidos vs SLA de 2%</h1>
+  <p class="sub" id="ctx">Springer Carrier · Sênior WMS, Controle de Nota Fiscal</p>
+
+  <section class="first" id="resumo">
+    <div class="hero">
+      <div>
+        <div class="big" id="kTaxa">–</div>
+        <p class="lbl">taxa de cancelamento acumulada<br>meta (SLA) abaixo de 2%</p>
+      </div>
+      <div class="stats">
+        <div><div class="num" id="kCanc">–</div><div class="lbl">pedidos cancelados</div></div>
+        <div><div class="num" id="kPed">–</div><div class="lbl">pedidos integrados</div></div>
+        <div><div class="num" id="kD01">–</div><div class="lbl">cancelados até D1</div></div>
+        <div><div class="num" id="kFora">–</div><div class="lbl">meses fora do SLA</div></div>
+      </div>
+    </div>
+    <div class="mainfig">
+      <div class="t"><h2>Taxa mensal de cancelamento vs SLA</h2>
+      <p class="sub">Cancelados ÷ pedidos cadastrados no mês. Vermelho: acima de 2%. Cinza: mês ainda aberto (cancelamentos podem chegar até 14 dias depois).</p></div>
+      <div class="fig"><canvas id="cTaxa" role="img" aria-label="Taxa mensal de cancelamento por mês com linha do SLA em 2%"></canvas></div>
+    </div>
+  </section>
+</div></header>
+
+<section class="band" id="faixas"><div class="wrap">
+  <h2>Tempo entre integração e cancelamento (D0, D1, D2…)</h2>
+  <p class="sub">Dias corridos entre a Data de Cadastro e a Data de Cancelamento. D0 = cancelado no mesmo dia em que o pedido entrou.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="seg" role="group" aria-label="Unidade">
+        <button id="bQtd" aria-pressed="true">Quantidade</button><button id="bPct" aria-pressed="false">% do mês</button>
+      </div>
+      <div class="fig tall"><canvas id="cFaixa" role="img" aria-label="Cancelamentos por faixa de dias, por mês"></canvas></div>
+    </div>
+    <div class="card" id="acum">
+      <h2 style="font-size:18px">Acumulado do período</h2>
+      <p class="sub" id="acumSub"></p>
+      <div class="rows" id="faixaRows"></div>
+      <p class="note" id="eventoNota"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cortes"><div class="wrap grid2b">
+  <div class="card">
+    <h2 style="font-size:18px">Taxa por canal</h2>
+    <p class="sub">Canais com 50 pedidos ou mais. Linha tracejada = SLA de 2%.</p>
+    <div class="fig short"><canvas id="cCanal" role="img" aria-label="Taxa de cancelamento por canal"></canvas></div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:18px">Motivo do cancelamento</h2>
+    <p class="sub">Texto livre do WMS agrupado em categorias padrão.</p>
+    <div class="fig short"><canvas id="cMot" role="img" aria-label="Cancelamentos por motivo"></canvas></div>
+  </div>
+</div></section>
+
+<section class="band" id="diario"><div class="wrap">
+  <h2>Cancelamentos por dia</h2>
+  <p class="sub">Data em que o cancelamento foi feito. Pontos vermelhos: dias com volume muito acima do normal (eventos).</p>
+  <div class="card" style="margin-top:14px"><div class="fig short"><canvas id="cDia" role="img" aria-label="Cancelamentos por dia"></canvas></div></div>
+</div></section>
+
+<section class="band" id="tabela"><div class="wrap">
+  <h2>Tabela mensal</h2>
+  <p class="sub" style="margin-bottom:10px">A mesma base dos gráficos, para conferência.</p>
+  <div class="scroll"><table id="tMes"><thead><tr><th>Mês</th><th>Pedidos</th><th>Cancelados</th><th>Taxa</th><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5+</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
+
+  <details id="contrato">
+    <summary>De onde vêm estes dados (arquivos JSON do backend)</summary>
+    <div class="files">
+      <div><code>kpi_resumo.json</code><br>número grande e cartões</div>
+      <div><code>taxa_mensal.json</code><br>gráfico principal e tabela</div>
+      <div><code>faixas_mensal.json</code><br>D0…D5+ por mês (também semanal e diário)</div>
+      <div><code>canal.json</code><br>taxa por canal</div>
+      <div><code>motivos.json</code><br>motivo do cancelamento</div>
+      <div><code>diario.json</code><br>cancelamentos por dia e eventos</div>
+    </div>
+    <p class="note">Esta página foi gerada por <code>prototipo/gerar_prototipo.py</code> a partir de <code>outputs/cancelados/</code>, extração de <span id="refDt"></span>. Regras: só Springer Carrier; só saídas com canal; status CANCELADO; motivo "teste" excluído; período a partir de mar/26.</p>
+  </details>
+</div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script>
+{
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const nf = n => n.toLocaleString('pt-BR');
+const pf = (n, d = 2) => n.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%';
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ml = m => MES[+m.slice(5, 7) - 1] + '/' + m.slice(2, 4);
+const dl = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const FX = ['D0','D1','D2','D3','D4','D5+'];
+const R = D.resumo, SLA = D.sla;
+const fxPorMes = Object.fromEntries(D.faixas.map(f => [f.periodo, f]));
+const M = D.taxa.map(t => ({...t, fx: fxPorMes[t.mes] || {total: 0, pct: {}}}));
+const acum = FX.map(f => D.faixas.reduce((s, r) => s + r[f], 0));
+const acumTot = acum.reduce((a, b) => a + b, 0);
+
+// cartões
+$('kTaxa').innerHTML = pf(R.taxa).replace('%', '<small>%</small>');
+$('kCanc').textContent = nf(R.cancelados);
+$('kPed').textContent = nf(R.pedidos);
+$('kD01').textContent = pf(R.ate_d1_pct, 0);
+$('kFora').textContent = R.meses_fora_sla + ' de ' + R.meses_fechados;
+const [y, mo, d] = R.data_ref.split('-');
+$('refDt').textContent = `${d}/${mo}/${y}`;
+$('ctx').textContent += ` · pedidos cadastrados de ${ml(M[0].mes)} a ${ml(M[M.length - 1].mes)} · extração de ${d}/${mo}/${y}`;
+$('titulo').textContent = `Cancelamentos em ${pf(R.taxa)} dos pedidos: ${R.taxa < SLA ? 'dentro do SLA' : 'acima do SLA'}` +
+  (R.meses_fora_sla ? `, mas ${R.meses_fora_sla} ${R.meses_fora_sla > 1 ? 'meses estouraram' : 'mês estourou'} a meta` : '');
+$('acumSub').textContent = `${nf(acumTot)} cancelamentos · mediana de ${nf(R.mediana_dias)} dia · 90% em até ${nf(R.p90_dias)} dias`;
+const ev = D.diario.filter(r => r.evento).sort((a, b) => b.qtd - a.qtd);
+$('eventoNota').textContent = ev.length ? 'Eventos: ' + ev.map(r => `${dl(r.dia)} (${nf(r.qtd)})`).join(', ') + '.' : '';
+
+// tabela
+$('tMes').tBodies[0].innerHTML = M.map(r => {
+  const st = r.provisorio ? '<span class="tag">provisório</span>' : r.acima_sla ? '<span class="over">▲ fora do SLA</span>' : '✓ no SLA';
+  return `<tr><td>${ml(r.mes)}</td><td>${nf(r.pedidos)}</td><td>${nf(r.cancelados)}</td><td class="${r.acima_sla ? 'over' : ''}">${pf(r.taxa)}</td>${FX.map(f => `<td>${nf(r.fx[f] || 0)}</td>`).join('')}<td>${st}</td></tr>`;
+}).join('') + `<tr style="font-weight:600"><td>Total</td><td>${nf(R.pedidos)}</td><td>${nf(R.cancelados)}</td><td>${pf(R.taxa)}</td>${acum.map(v => `<td>${nf(v)}</td>`).join('')}<td></td></tr>`;
+
+const linhasAcum = () => {
+  const c = FX.map((_, i) => css('--r' + i)), mx = Math.max(...acum);
+  $('faixaRows').innerHTML = FX.map((f, i) => `<div class="row"><span>${f}</span><div class="bar"><i style="width:${acum[i] / mx * 100}%;background:${c[i]}"></i></div><b>${nf(acum[i])} · ${pf(acum[i] / acumTot * 100, 0)}</b></div>`).join('');
+};
+linhasAcum();
+
+if (!window.Chart) {
+  document.querySelectorAll('.fig').forEach(f => f.innerHTML = '<p class="note">Não foi possível carregar a biblioteca de gráficos.</p>');
+} else {
+  if (window.ChartDataLabels) Chart.register(ChartDataLabels);
+  // linha do SLA (horizontal ou vertical), desenhada sem plugin externo
+  const slaLine = {id: 'slaLine', afterDatasetsDraw(ch, _a, o) {
+    if (!o || o.value == null) return;
+    const {ctx, chartArea: a, scales} = ch;
+    ctx.save(); ctx.strokeStyle = o.color; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.beginPath();
+    if (o.axis === 'x') { const x = scales.x.getPixelForValue(o.value); ctx.moveTo(x, a.top); ctx.lineTo(x, a.bottom); }
+    else { const yy = scales.y.getPixelForValue(o.value); ctx.moveTo(a.left, yy); ctx.lineTo(a.right, yy);
+      ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = o.color; ctx.font = '600 12px Inter, sans-serif'; ctx.textAlign = 'right'; ctx.fillText('SLA 2%', a.right, yy - 6); }
+    ctx.stroke(); ctx.restore();
+  }};
+  const charts = {};
+  const larguraRotulos = labels => s => { s.ctx.save(); s.ctx.font = '12px Inter, system-ui, sans-serif'; s.width = Math.ceil(Math.max(...labels.map(l => s.ctx.measureText(l).width))) + 14; s.ctx.restore(); };
+  let unit = 'qtd';
+  const mk = (id, cfg) => { charts[id]?.destroy(); charts[id] = new Chart($(id), cfg); };
+
+  const draw = () => {
+    const ink = css('--ink'), ink2 = css('--ink2'), rule = css('--rule'), navy = css('--barra'), blue = css('--blue'),
+      bad = css('--bad'), prov = css('--prov'), bg = css('--bg'), ramp = FX.map((_, i) => css('--r' + i));
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = ink2;
+    const base = {responsive: true, maintainAspectRatio: false, animation: false};
+    const tip = {backgroundColor: css('--bg'), titleColor: ink, bodyColor: ink, borderColor: rule, borderWidth: 1, padding: 10};
+    const barCor = r => r.provisorio ? prov : r.acima_sla ? bad : navy;
+
+    // 1. taxa mensal
+    mk('cTaxa', {type: 'bar', plugins: [slaLine],
+      data: {labels: M.map(r => ml(r.mes)), datasets: [{label: 'Taxa de cancelamento', data: M.map(r => r.taxa),
+        backgroundColor: M.map(barCor), borderRadius: 4, maxBarThickness: 44}]},
+      options: {...base, layout: {padding: {top: 20}},
+        scales: {x: {grid: {display: false}}, y: {beginAtZero: true, grace: '12%', grid: {color: rule}, border: {display: false}, ticks: {callback: v => v.toLocaleString('pt-BR') + '%'}}},
+        plugins: {legend: {display: false}, slaLine: {value: SLA, color: bad},
+          tooltip: {...tip, callbacks: {title: i => M[i[0].dataIndex].provisorio ? i[0].label + ' (provisório)' : i[0].label,
+            label: i => { const r = M[i.dataIndex]; return [`Taxa: ${pf(r.taxa)}`, `Cancelados: ${nf(r.cancelados)}`, `Pedidos: ${nf(r.pedidos)}`]; }}},
+          datalabels: {anchor: 'end', align: 'top', color: ink, font: {size: 11, weight: 'bold'},
+            display: c => { const r = M[c.dataIndex]; return r.acima_sla || r.provisorio || c.dataIndex === 0; },
+            formatter: v => pf(v, 1)}}}});
+
+    // 2. faixas por mês
+    mk('cFaixa', {type: 'bar',
+      data: {labels: M.map(r => ml(r.mes)), datasets: FX.map((f, i) => ({label: f, backgroundColor: ramp[i], borderColor: bg, borderWidth: {top: 1},
+        maxBarThickness: 44, data: M.map(r => unit === 'pct' ? (r.fx.pct[f] || 0) : (r.fx[f] || 0))}))},
+      options: {...base, interaction: {mode: 'index', intersect: false},
+        scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true, beginAtZero: true, max: unit === 'pct' ? 100 : undefined, grid: {color: rule}, border: {display: false},
+          ticks: {callback: v => unit === 'pct' ? v + '%' : nf(v)}}},
+        plugins: {legend: {position: 'bottom', labels: {boxWidth: 12, boxHeight: 12}}, datalabels: {display: false},
+          tooltip: {...tip, callbacks: {title: i => `${i[0].label} · ${nf(M[i[0].dataIndex].fx.total)} cancelados`,
+            label: i => { const r = M[i.dataIndex].fx, f = FX[i.datasetIndex]; return ` ${f}: ${nf(r[f] || 0)} (${pf(r.pct[f] || 0, 0)})`; }}}}}});
+
+    // 3. canal (horizontal, maior taxa em cima)
+    const CN = D.canal.filter(r => r.pedidos >= 50).sort((a, b) => b.taxa - a.taxa);
+    mk('cCanal', {type: 'bar', plugins: [slaLine],
+      data: {labels: CN.map(r => r.canal), datasets: [{label: 'Taxa', data: CN.map(r => r.taxa),
+        backgroundColor: CN.map(r => r.taxa > SLA ? bad : navy), borderRadius: 4, maxBarThickness: 22}]},
+      options: {...base, indexAxis: 'y', layout: {padding: {right: 52}},
+        scales: {x: {beginAtZero: true, grid: {color: rule}, border: {display: false}, ticks: {callback: v => v.toLocaleString('pt-BR') + '%'}},
+          y: {grid: {display: false}, ticks: {color: ink}, afterFit: larguraRotulos(CN.map(r => r.canal))}},
+        plugins: {legend: {display: false}, slaLine: {value: SLA, axis: 'x', color: bad},
+          tooltip: {...tip, callbacks: {label: i => { const r = CN[i.dataIndex]; return [`Taxa: ${pf(r.taxa)}`, `Cancelados: ${nf(r.cancelados)}`, `Pedidos: ${nf(r.pedidos)}`]; }}},
+          datalabels: {anchor: 'end', align: 'right', color: ink, font: {size: 11, weight: 'bold'}, formatter: v => pf(v)}}}});
+
+    // 4. motivos
+    const MO = [...D.motivos].sort((a, b) => b.qtd - a.qtd);
+    mk('cMot', {type: 'bar',
+      data: {labels: MO.map(r => r.motivo), datasets: [{label: 'Cancelamentos', data: MO.map(r => r.qtd), backgroundColor: blue, borderRadius: 4, maxBarThickness: 22}]},
+      options: {...base, indexAxis: 'y', layout: {padding: {right: 78}},
+        scales: {x: {beginAtZero: true, grid: {color: rule}, border: {display: false}, ticks: {callback: v => nf(v)}}, y: {grid: {display: false}, ticks: {color: ink}, afterFit: larguraRotulos(MO.map(r => r.motivo))}},
+        plugins: {legend: {display: false},
+          tooltip: {...tip, callbacks: {label: i => `${nf(MO[i.dataIndex].qtd)} cancelamentos (${pf(MO[i.dataIndex].pct, 1)})`}},
+          datalabels: {anchor: 'end', align: 'right', color: ink, font: {size: 11, weight: 'bold'}, formatter: (v, c) => `${nf(v)} · ${pf(MO[c.dataIndex].pct, 0)}`}}}});
+
+    // 5. diário
+    const DI = D.diario, topo = ev[0];
+    mk('cDia', {type: 'line',
+      data: {labels: DI.map(r => dl(r.dia)), datasets: [{label: 'Cancelamentos', data: DI.map(r => r.qtd),
+        borderColor: navy, borderWidth: 1.5, backgroundColor: navy + '22', fill: true, tension: 0,
+        pointRadius: DI.map(r => r.evento ? 5 : 0), pointHoverRadius: 4, pointBackgroundColor: bad, pointBorderColor: bg, pointBorderWidth: 2}]},
+      options: {...base, interaction: {mode: 'index', intersect: false}, layout: {padding: {top: 18, right: 12}},
+        scales: {x: {grid: {display: false}, ticks: {maxTicksLimit: 8, maxRotation: 0, autoSkipPadding: 16}}, y: {beginAtZero: true, grid: {color: rule}, border: {display: false}}},
+        plugins: {legend: {display: false},
+          tooltip: {...tip, callbacks: {title: i => { const [a, m, d] = DI[i[0].dataIndex].dia.split('-'); return `${d}/${m}/${a}`; }, label: i => `${nf(i.parsed.y)} cancelamentos${DI[i.dataIndex].evento ? ' · evento' : ''}`}},
+          datalabels: {display: c => topo && DI[c.dataIndex].dia === topo.dia, align: 'right', offset: 6, color: ink, font: {size: 12, weight: 'bold'},
+            formatter: (v, c) => `${dl(DI[c.dataIndex].dia)}: ${nf(v)} em um dia`}}}});
+    linhasAcum();
+  };
+
+  const setUnit = u => { unit = u; $('bQtd').setAttribute('aria-pressed', u === 'qtd'); $('bPct').setAttribute('aria-pressed', u === 'pct'); draw(); };
+  $('bQtd').addEventListener('click', () => setUnit('qtd'));
+  $('bPct').addEventListener('click', () => setUnit('pct'));
+  draw();
+  const tema = new MutationObserver(draw);
+  tema.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+}
+}
+</script>
+</body>
+</html>

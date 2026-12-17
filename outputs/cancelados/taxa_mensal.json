@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "data_ref": "2026-12-04",
+    "gerado_em": "2026-12-04T16:01:18",
+    "arquivo_origem": "Exportacao_1796405760576.csv",
+    "versao_regras": "1.0",
+    "sla": 2.0
+  },
+  "dados": [
+    {
+      "mes": "2026-03",
+      "pedidos": 11873,
+      "cancelados": 77,
+      "taxa": 0.65,
+      "acima_sla": false,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-04",
+      "pedidos": 12888,
+      "cancelados": 268,
+      "taxa": 2.08,
+      "acima_sla": true,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-05",
+      "pedidos": 22007,
+      "cancelados": 974,
+      "taxa": 4.43,
+      "acima_sla": true,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-06",
+      "pedidos": 22350,
+      "cancelados": 151,
+      "taxa": 0.68,
+      "acima_sla": false,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-07",
+      "pedidos": 28865,
+      "cancelados": 95,
+      "taxa": 0.33,
+      "acima_sla": false,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-08",
+      "pedidos": 32096,
+      "cancelados": 77,
+      "taxa": 0.24,
+      "acima_sla": false,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-09",
+      "pedidos": 28011,
+      "cancelados": 233,
+      "taxa": 0.83,
+      "acima_sla": false,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-10",
+      "pedidos": 27369,
+      "cancelados": 568,
+      "taxa": 2.08,
+      "acima_sla": true,
+      "provisorio": false
+    },
+    {
+      "mes": "2026-11",
+      "pedidos": 62850,
+      "cancelados": 617,
+      "taxa": 0.98,
+      "acima_sla": false,
+      "provisorio": true
+    },
+    {
+      "mes": "2026-12",
+      "pedidos": 2687,
+      "cancelados": 34,
+      "taxa": 1.27,
+      "acima_sla": false,
+      "provisorio": true
+    }
+  ]
+}

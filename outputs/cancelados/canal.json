@@ -1,0 +1,491 @@
+{
+  "meta": {
+    "data_ref": "2026-12-04",
+    "gerado_em": "2026-12-04T16:01:18",
+    "arquivo_origem": "Exportacao_1796405760576.csv",
+    "versao_regras": "1.0",
+    "sla": 2.0
+  },
+  "dados": [
+    {
+      "canal": "MIDEA",
+      "pedidos": 217857,
+      "cancelados": 2665,
+      "taxa": 1.22,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 11253,
+          "cancelados": 64,
+          "taxa": 0.57
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 11738,
+          "cancelados": 238,
+          "taxa": 2.03
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 19861,
+          "cancelados": 936,
+          "taxa": 4.71
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 19202,
+          "cancelados": 127,
+          "taxa": 0.66
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 24719,
+          "cancelados": 58,
+          "taxa": 0.23
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 27770,
+          "cancelados": 46,
+          "taxa": 0.17
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 23743,
+          "cancelados": 164,
+          "taxa": 0.69
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 22207,
+          "cancelados": 492,
+          "taxa": 2.22
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 55790,
+          "cancelados": 521,
+          "taxa": 0.93
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 1574,
+          "cancelados": 19,
+          "taxa": 1.21
+        }
+      ]
+    },
+    {
+      "canal": "GARANTIA PEÇAS",
+      "pedidos": 17398,
+      "cancelados": 83,
+      "taxa": 0.48,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 196,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 576,
+          "cancelados": 2,
+          "taxa": 0.35
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 1398,
+          "cancelados": 14,
+          "taxa": 1.0
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 1840,
+          "cancelados": 6,
+          "taxa": 0.33
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 2476,
+          "cancelados": 16,
+          "taxa": 0.65
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 2333,
+          "cancelados": 6,
+          "taxa": 0.26
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 1930,
+          "cancelados": 10,
+          "taxa": 0.52
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 2312,
+          "cancelados": 13,
+          "taxa": 0.56
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 3585,
+          "cancelados": 12,
+          "taxa": 0.33
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 752,
+          "cancelados": 4,
+          "taxa": 0.53
+        }
+      ]
+    },
+    {
+      "canal": "LOJAS PA RAC",
+      "pedidos": 5955,
+      "cancelados": 178,
+      "taxa": 2.99,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 378,
+          "cancelados": 10,
+          "taxa": 2.65
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 502,
+          "cancelados": 25,
+          "taxa": 4.98
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 608,
+          "cancelados": 19,
+          "taxa": 3.12
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 588,
+          "cancelados": 13,
+          "taxa": 2.21
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 598,
+          "cancelados": 12,
+          "taxa": 2.01
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 659,
+          "cancelados": 13,
+          "taxa": 1.97
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 592,
+          "cancelados": 22,
+          "taxa": 3.72
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 863,
+          "cancelados": 37,
+          "taxa": 4.29
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 990,
+          "cancelados": 23,
+          "taxa": 2.32
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 177,
+          "cancelados": 4,
+          "taxa": 2.26
+        }
+      ]
+    },
+    {
+      "canal": "PEÇAS LOJAS",
+      "pedidos": 4629,
+      "cancelados": 93,
+      "taxa": 2.01,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 23,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 41,
+          "cancelados": 3,
+          "taxa": 7.32
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 39,
+          "cancelados": 1,
+          "taxa": 2.56
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 340,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 649,
+          "cancelados": 5,
+          "taxa": 0.77
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 690,
+          "cancelados": 11,
+          "taxa": 1.59
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 865,
+          "cancelados": 31,
+          "taxa": 3.58
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 893,
+          "cancelados": 13,
+          "taxa": 1.46
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 1000,
+          "cancelados": 25,
+          "taxa": 2.5
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 89,
+          "cancelados": 4,
+          "taxa": 4.49
+        }
+      ]
+    },
+    {
+      "canal": "GARANTIA PRODUTO",
+      "pedidos": 2699,
+      "cancelados": 18,
+      "taxa": 0.67,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 2,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 13,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 64,
+          "cancelados": 4,
+          "taxa": 6.25
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 254,
+          "cancelados": 5,
+          "taxa": 1.97
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 343,
+          "cancelados": 3,
+          "taxa": 0.87
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 367,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 447,
+          "cancelados": 3,
+          "taxa": 0.67
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 629,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 529,
+          "cancelados": 2,
+          "taxa": 0.38
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 51,
+          "cancelados": 1,
+          "taxa": 1.96
+        }
+      ]
+    },
+    {
+      "canal": "EMB. ALT. LIVRE",
+      "pedidos": 2411,
+      "cancelados": 57,
+      "taxa": 2.36,
+      "mensal": [
+        {
+          "mes": "2026-03",
+          "pedidos": 21,
+          "cancelados": 3,
+          "taxa": 14.29
+        },
+        {
+          "mes": "2026-04",
+          "pedidos": 18,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-05",
+          "pedidos": 37,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-06",
+          "pedidos": 126,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-07",
+          "pedidos": 74,
+          "cancelados": 1,
+          "taxa": 1.35
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 269,
+          "cancelados": 1,
+          "taxa": 0.37
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 430,
+          "cancelados": 3,
+          "taxa": 0.7
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 460,
+          "cancelados": 13,
+          "taxa": 2.83
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 939,
+          "cancelados": 34,
+          "taxa": 3.62
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 37,
+          "cancelados": 2,
+          "taxa": 5.41
+        }
+      ]
+    },
+    {
+      "canal": "BLUE SERVICE",
+      "pedidos": 44,
+      "cancelados": 0,
+      "taxa": 0.0,
+      "mensal": [
+        {
+          "mes": "2026-07",
+          "pedidos": 6,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-08",
+          "pedidos": 8,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-09",
+          "pedidos": 4,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-10",
+          "pedidos": 5,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-11",
+          "pedidos": 16,
+          "cancelados": 0,
+          "taxa": 0.0
+        },
+        {
+          "mes": "2026-12",
+          "pedidos": 5,
+          "cancelados": 0,
+          "taxa": 0.0
+        }
+      ]
+    },
+    {
+      "canal": "REJEIT. PROD.CAC",
+      "pedidos": 2,
+      "cancelados": 0,
+      "taxa": 0.0,
+      "mensal": [
+        {
+          "mes": "2026-12",
+          "pedidos": 2,
+          "cancelados": 0,
+          "taxa": 0.0
+        }
+      ]
+    },
+    {
+      "canal": "AVARIA EMBALAGEM",
+      "pedidos": 1,
+      "cancelados": 0,
+      "taxa": 0.0,
+      "mensal": [
+        {
+          "mes": "2026-11",
+          "pedidos": 1,
+          "cancelados": 0,
+          "taxa": 0.0
+        }
+      ]
+    }
+  ]
+}

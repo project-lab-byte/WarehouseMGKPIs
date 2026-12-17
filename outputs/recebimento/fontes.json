@@ -1,0 +1,67 @@
+{
+  "gerado_em": "2026-12-16T20:27:42",
+  "fontes": {
+    "sap_zmm067": {
+      "descricao": "SAP ZMM067 · Embarques de importação",
+      "modo_historico": "snapshot",
+      "arquivos_nesta_carga": [
+        "ZMM067.xlsx"
+      ],
+      "ultima_extracao": "2026-12-14T22:57:42",
+      "linhas_ultima_extracao": 3176,
+      "periodo_ultima_extracao": [
+        "2026-12-07",
+        "2027-12-31"
+      ],
+      "linhas_historico": 3176,
+      "dias_extracao_historico": 1
+    },
+    "sap_zmm213": {
+      "descricao": "SAP ZMM213 · NFs em trânsito (Manaus/Canoas)",
+      "modo_historico": "snapshot",
+      "arquivos_nesta_carga": [
+        "ZMM213 - LSOTT - LSOTT-MG.xlsx",
+        "ZMM213 - LSOTT-MG AM.xlsx"
+      ],
+      "ultima_extracao": "2026-12-14T23:27:37",
+      "linhas_ultima_extracao": 136,
+      "periodo_ultima_extracao": [
+        "2026-04-18",
+        "2026-12-11"
+      ],
+      "linhas_historico": 136,
+      "dias_extracao_historico": 1
+    },
+    "sap_zmm336": {
+      "descricao": "SAP ZMM336 · NFs recebidas (mov. 101)",
+      "modo_historico": "acumulado",
+      "arquivos_nesta_carga": [
+        "ZMM336.xlsx"
+      ],
+      "ultima_extracao": "2026-12-14T20:14:38",
+      "linhas_ultima_extracao": 53,
+      "periodo_ultima_extracao": [
+        "2026-10-19",
+        "2026-12-14"
+      ],
+      "linhas_historico": 53,
+      "dias_extracao_historico": 1
+    },
+    "wms_embalagem": {
+      "descricao": "Sênior WMS · Cadastro de embalagens",
+      "modo_historico": "acumulado",
+      "arquivos_nesta_carga": [
+        "WMS Embalagem.csv"
+      ],
+      "ultima_extracao": "2026-12-14T20:14:38",
+      "linhas_ultima_extracao": 4675,
+      "periodo_ultima_extracao": [
+        "2025-10-05",
+        "2026-12-14"
+      ],
+      "linhas_historico": 4675,
+      "dias_extracao_historico": 1
+    }
+  },
+  "erros": []
+}

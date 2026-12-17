@@ -1,0 +1,20 @@
+# Cadastro de embalagens do Sênior WMS — dimensões em milímetros, base da cubagem.
+id: wms_embalagem
+descricao: Sênior WMS · Cadastro de embalagens
+historico: acumulado
+chave: [codigo_produto, barra]
+data_principal: data_alteracao
+colunas:
+  codigo_produto:      {nomes: ["Código do Produto"], tipo: codigo, obrigatoria: true}
+  produto:             {nomes: ["Produto"], tipo: texto}
+  barra:               {nomes: ["Barra"], tipo: texto, obrigatoria: true}
+  embalagem:           {nomes: ["Embalagem"], tipo: texto}
+  unidade:             {nomes: ["Descrição Reduzida"], tipo: texto}
+  fator_conversao:     {nomes: ["Fator de Conversão"], tipo: decimal}
+  altura_mm:           {nomes: ["Altura"], tipo: decimal, obrigatoria: true}
+  largura_mm:          {nomes: ["Largura"], tipo: decimal, obrigatoria: true}
+  comprimento_mm:      {nomes: ["Comprimento"], tipo: decimal, obrigatoria: true}
+  peso_bruto_g:        {nomes: ["Peso Bruto (Gr)"], tipo: decimal}
+  ativo:               {nomes: ["Ativo"], tipo: texto}
+  data_alteracao:      {nomes: ["Data de alteração"], tipo: data}
+  id_produto:          {nomes: ["idProduto"], tipo: codigo}

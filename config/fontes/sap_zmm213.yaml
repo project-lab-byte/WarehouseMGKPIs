@@ -1,0 +1,26 @@
+# ZMM213 (SAP) — NFs de transferência em trânsito (mov. 958) de Manaus e Canoas. É o PLANEJADO nacional.
+# A tela mostra só o que está em trânsito NO MOMENTO da extração: por isso guardamos cada foto (snapshot).
+id: sap_zmm213
+descricao: SAP ZMM213 · NFs em trânsito (Manaus/Canoas)
+historico: snapshot       # uma linha por chave POR DIA de extração
+chave: [chave_acesso]
+data_principal: data_documento
+colunas:
+  chave_acesso:        {nomes: ["Chave de Acesso"], tipo: texto, obrigatoria: true}
+  criado_em:           {nomes: ["Criado em"], tipo: data}
+  centro_fornecedor:   {nomes: ["Centro fornecedor"], tipo: codigo, obrigatoria: true}
+  deposito_fornecedor: {nomes: ["Dep.Fornecedor"], tipo: codigo}
+  centro_receptor:     {nomes: ["Centro Receptor"], tipo: codigo, obrigatoria: true}
+  desc_centro_receptor: {nomes: ["Desc.Cen.Rec."], tipo: texto}
+  documento_compras:   {nomes: ["Documento de compras"], tipo: codigo}
+  doc_material:        {nomes: ["Doc.material"], tipo: codigo}
+  tipo_movimento:      {nomes: ["Tipo de movimento"], tipo: codigo}
+  remessa:             {nomes: ["Remessa"], tipo: codigo}
+  aging:               {nomes: ["Aging"], tipo: inteiro}
+  numero_nfe:          {nomes: ["Nº NFe"], tipo: codigo, obrigatoria: true}
+  serie:               {nomes: ["Série"], tipo: codigo}
+  data_documento:      {nomes: ["Data documento"], tipo: data, obrigatoria: true}
+  tipo_frete:          {nomes: ["Tipo Frete"], tipo: texto}
+  transportador:       {nomes: ["Transportador"], tipo: codigo}
+  nome_transportador:  {nomes: ["Nome Transportador"], tipo: texto}
+  valor_total_nf:      {nomes: ["Valor Total NF"], tipo: decimal}

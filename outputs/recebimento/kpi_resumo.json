@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "data_ref": "2026-12-14",
+    "gerado_em": "2026-12-16T20:27:42",
+    "versao_regras": "0.1",
+    "tarifa_m3": 14.68,
+    "iss_pct": 0.0
+  },
+  "dados": {
+    "realizado": {
+      "nfs": 30,
+      "itens": 53,
+      "unidades": 9985.0,
+      "m3": 349.732,
+      "custo": 5134.07,
+      "custo_por_unidade": 2.59,
+      "cobertura_cubagem_pct": 19.86,
+      "periodo": [
+        "2026-10-19",
+        "2026-12-14"
+      ],
+      "dias_com_recebimento": 3
+    },
+    "transito": {
+      "data_foto": "2026-12-14",
+      "nfs": 136,
+      "valor": 22076785.59,
+      "acima_90": 8
+    },
+    "importacao": {
+      "data_foto": "2026-12-14",
+      "itens": 3176,
+      "pos": 373,
+      "unidades": 395173.0,
+      "atrasados": {
+        "itens": 78,
+        "unidades": 14083.0
+      }
+    }
+  }
+}

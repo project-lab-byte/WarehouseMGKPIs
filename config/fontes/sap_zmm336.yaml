@@ -1,0 +1,28 @@
+# ZMM336 (SAP) — itens de NF lançados no recebimento (mov. 101). É o REALIZADO.
+id: sap_zmm336
+descricao: SAP ZMM336 · NFs recebidas (mov. 101)
+historico: acumulado      # guarda a versão mais recente de cada item (chave), nunca duplica
+chave: [doc_material, item_doc_material]
+data_principal: data_lancamento
+colunas:
+  doc_material:        {nomes: ["Doc.material"], tipo: codigo, obrigatoria: true}
+  item_doc_material:   {nomes: ["Item doc.material"], tipo: inteiro, obrigatoria: true}
+  data_lancamento:     {nomes: ["Data de lançamento"], tipo: data, obrigatoria: true}
+  tipo_movimento:      {nomes: ["Tipo de movimento"], tipo: codigo}
+  material:            {nomes: ["Material"], tipo: codigo, obrigatoria: true}
+  texto_material:      {nomes: ["Texto breve material"], tipo: texto}
+  centro:              {nomes: ["Centro"], tipo: codigo, obrigatoria: true}
+  deposito:            {nomes: ["Depósito"], tipo: codigo}
+  quantidade:          {nomes: ["Quantidade"], tipo: decimal, obrigatoria: true}
+  umb:                 {nomes: ["UMB"], tipo: texto}
+  qtde_enviar:         {nomes: ["Qtde.Enviar"], tipo: decimal}
+  qtde_enviada:        {nomes: ["Qtde.Enviada"], tipo: decimal}
+  qtde_pendente:       {nomes: ["Qtde.Pendente"], tipo: decimal}
+  fornecedor:          {nomes: ["Fornecedor"], tipo: codigo}
+  nome_fornecedor:     {nomes: ["Nome"], tipo: texto}
+  referencia:          {nomes: ["Referência"], tipo: texto}
+  remessa:             {nomes: ["Remessa"], tipo: codigo}
+  numero_nf:           {nomes: ["Número de nota fiscal eletrônica"], tipo: codigo}
+  serie_nf:            {nomes: ["Séries"], tipo: codigo}
+  cnpj_emissor:        {nomes: ["Nº CNPJ/CPF do emissor"], tipo: texto}
+  chave_acesso:        {nomes: ["Chave acesso 44 dígitos"], tipo: texto, obrigatoria: true}

@@ -1,0 +1,38 @@
+# ZMM067 (SAP) — follow-up de embarques de importação (variante fsilva: centros B124, B159, B180).
+# PLANEJADO de importação. Snapshot: as datas previstas mudam a cada extração.
+id: sap_zmm067
+descricao: SAP ZMM067 · Embarques de importação
+historico: snapshot
+chave: [po, item]
+data_principal: prev_entrega_fabrica
+colunas:
+  po:                  {nomes: ["PO"], tipo: codigo, obrigatoria: true}
+  item:                {nomes: ["Item"], tipo: inteiro, obrigatoria: true}
+  embarque:            {nomes: ["Nº Embarque"], tipo: texto}
+  conteiner:           {nomes: ["Contêiner"], tipo: texto}
+  fornecedor:          {nomes: ["Fornecedor"], tipo: codigo}
+  nome_fornecedor:     {nomes: ["Nome Fornecedor"], tipo: texto}
+  data_remessa:        {nomes: ["Data remessa"], tipo: data}
+  quantidade:          {nomes: ["Quantidade"], tipo: decimal, obrigatoria: true}
+  material:            {nomes: ["Material"], tipo: codigo, obrigatoria: true}
+  texto_material:      {nomes: ["Texto breve"], tipo: texto}
+  valor_po_usd:        {nomes: ["Valor PO USD"], tipo: decimal}
+  invoice:             {nomes: ["Invoice"], tipo: texto}
+  centro:              {nomes: ["Centro"], tipo: codigo, obrigatoria: true}
+  deposito:            {nomes: ["Depósito"], tipo: codigo}
+  modal:               {nomes: ["Modal do Embarque"], tipo: texto}
+  incoterms:           {nomes: ["Incoterms"], tipo: texto}
+  sotd:                {nomes: ["SOTD"], tipo: texto}
+  embarque_critico:    {nomes: ["Embarques Criticos"], tipo: texto}
+  porto_destino:       {nomes: ["Porto Destino"], tipo: texto}
+  conf_embarque:       {nomes: ["Conf. Embarque"], tipo: data}
+  prev_chegada_eta:    {nomes: ["Prev.Chegada ETA"], tipo: data}
+  conf_chegada:        {nomes: ["Conf. Chegada"], tipo: data}
+  data_atracacao:      {nomes: ["Data Atracação"], tipo: data}
+  prev_registro_di:    {nomes: ["Prev. Reg. DI"], tipo: data}
+  conf_registro_di:    {nomes: ["Conf. Reg. DI"], tipo: data}
+  conf_liberacao_di:   {nomes: ["Conf. Lib. DI"], tipo: data}
+  liberacao_final:     {nomes: ["Lib.Final Porto/Aero."], tipo: data}
+  retirada_porto:      {nomes: ["Dt.Retirada porto/aero."], tipo: data}
+  prev_entrega_fabrica: {nomes: ["Prev. Ent. Fabrica"], tipo: data, obrigatoria: true}
+  dr_solicitada:       {nomes: ["DR Solicitada"], tipo: data}

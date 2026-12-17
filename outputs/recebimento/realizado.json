@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "data_ref": "2026-12-14",
+    "gerado_em": "2026-12-16T20:27:42",
+    "versao_regras": "0.1",
+    "tarifa_m3": 14.68,
+    "iss_pct": 0.0
+  },
+  "dados": {
+    "diario": [
+      {
+        "dia": "2026-10-19",
+        "nfs": 1,
+        "itens": 1,
+        "unidades": 130.0,
+        "m3": 0.002,
+        "custo": 0.02,
+        "custo_por_unidade": 0.0,
+        "cobertura_cubagem_pct": 100.0
+      },
+      {
+        "dia": "2026-12-08",
+        "nfs": 1,
+        "itens": 1,
+        "unidades": 7870.0,
+        "m3": 0.0,
+        "custo": 0.0,
+        "custo_por_unidade": null,
+        "cobertura_cubagem_pct": 0.0
+      },
+      {
+        "dia": "2026-12-14",
+        "nfs": 28,
+        "itens": 51,
+        "unidades": 1985.0,
+        "m3": 349.731,
+        "custo": 5134.04,
+        "custo_por_unidade": 2.77,
+        "cobertura_cubagem_pct": 93.35
+      }
+    ],
+    "semanal": [
+      {
+        "semana": "2026-W43",
+        "nfs": 1,
+        "itens": 1,
+        "unidades": 130.0,
+        "m3": 0.002,
+        "custo": 0.02,
+        "custo_por_unidade": 0.0,
+        "cobertura_cubagem_pct": 100.0
+      },
+      {
+        "semana": "2026-W50",
+        "nfs": 1,
+        "itens": 1,
+        "unidades": 7870.0,
+        "m3": 0.0,
+        "custo": 0.0,
+        "custo_por_unidade": null,
+        "cobertura_cubagem_pct": 0.0
+      },
+      {
+        "semana": "2026-W51",
+        "nfs": 28,
+        "itens": 51,
+        "unidades": 1985.0,
+        "m3": 349.731,
+        "custo": 5134.04,
+        "custo_por_unidade": 2.77,
+        "cobertura_cubagem_pct": 93.35
+      }
+    ],
+    "mensal": [
+      {
+        "mes": "2026-10",
+        "nfs": 1,
+        "itens": 1,
+        "unidades": 130.0,
+        "m3": 0.002,
+        "custo": 0.02,
+        "custo_por_unidade": 0.0,
+        "cobertura_cubagem_pct": 100.0
+      },
+      {
+        "mes": "2026-12",
+        "nfs": 29,
+        "itens": 52,
+        "unidades": 9855.0,
+        "m3": 349.731,
+        "custo": 5134.04,
+        "custo_por_unidade": 2.77,
+        "cobertura_cubagem_pct": 18.8
+      }
+    ],
+    "por_origem": [
+      {
+        "origem": "Domestic suppliers",
+        "nfs": 13,
+        "itens": 20,
+        "unidades": 8172.0,
+        "m3": 57.465,
+        "custo": 843.59,
+        "custo_por_unidade": 3.37,
+        "cobertura_cubagem_pct": 3.06
+      },
+      {
+        "origem": "Manaus",
+        "nfs": 17,
+        "itens": 33,
+        "unidades": 1813.0,
+        "m3": 292.267,
+        "custo": 4290.48,
+        "custo_por_unidade": 2.48,
+        "cobertura_cubagem_pct": 95.59
+      }
+    ],
+    "por_centro": [
+      {
+        "centro": "After-sales",
+        "nfs": 6,
+        "itens": 12,
+        "unidades": 114.0,
+        "m3": 63.43,
+        "custo": 931.16,
+        "custo_por_unidade": 8.17,
+        "cobertura_cubagem_pct": 100.0
+      },
+      {
+        "centro": "Midea Carrier Stores",
+        "nfs": 23,
+        "itens": 39,
+        "unidades": 9271.0,
+        "m3": 270.038,
+        "custo": 3964.16,
+        "custo_por_unidade": 3.12,
+        "cobertura_cubagem_pct": 13.69
+      },
+      {
+        "centro": "e-Commerce",
+        "nfs": 1,
+        "itens": 2,
+        "unidades": 600.0,
+        "m3": 16.263,
+        "custo": 238.75,
+        "custo_por_unidade": 0.4,
+        "cobertura_cubagem_pct": 100.0
+      }
+    ]
+  }
+}

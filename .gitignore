@@ -1,0 +1,24 @@
+# Dados brutos: contêm nomes e documentos de clientes — NUNCA versionar
+data/raw/*
+!data/raw/.gitkeep
+*.csv
+*.xlsx
+*.xls
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Ferramentas locais
+.superpowers/
+
+# Histórico acumulado das extrações (dados reais)
+data/historico/
+*.parquet
+!data/raw/recebimento/
+data/raw/recebimento/*
+!data/raw/recebimento/.gitkeep

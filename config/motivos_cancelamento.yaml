@@ -1,0 +1,35 @@
+# Regras para agrupar o "Motivo de Cancelamento" (texto livre do Sênior WMS) em categorias padrão.
+#
+# Como funciona:
+#  - O texto é comparado em minúsculas, sem acentos e sem espaços nas pontas.
+#  - As regras são testadas de cima para baixo: a PRIMEIRA que casar define a categoria.
+#  - Cada padrão é uma expressão regular (regex). Ex.: 'estoq' casa com "falta de estoque".
+#  - Texto vazio, com até 3 letras, ou só "cancelado"/"pedido cancelado"/números vira "Não informado".
+#  - O que não casar com nada vira "Outros".
+#  - A categoria "Teste" é excluída do indicador.
+#
+# Para ajustar: edite os padrões, salve e rode o comando de atualização de novo.
+
+- categoria: Teste
+  padroes: ['teste']
+
+- categoria: Falta/avaria Buiatte
+  padroes: ['estoq', 'saldo', 'falta', 'avaria', 'nao tem produto']
+
+- categoria: Erro de importação/integração
+  padroes: ['import', 'integra']
+
+- categoria: Erro de faturamento
+  padroes: ['fatur']
+
+- categoria: Erro comercial/outros
+  padroes: ['\berr?o+']
+
+- categoria: Cliente/Marketplace
+  padroes: ['cliente', 'marketplace']
+
+- categoria: Solicitação Comercial
+  padroes: ['com(er|r|m)', 'comerical', 'cfomercial', 'e-com', 'ecom', 'canal', '^com$']
+
+- categoria: Solicitação Midea
+  padroes: ['midea', 'mideia', 'mdiea', 'mikdea', 'midia']
