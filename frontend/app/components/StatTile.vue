@@ -27,7 +27,7 @@ defineProps<{
   box-shadow: var(--shadow);
 }
 .stat-label { color: var(--text-secondary); font-size: 12.5px; font-weight: 500; }
-.stat-value { font-size: 24px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-value { white-space: nowrap; font-size: clamp(19px, 1.7vw, 24px); font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .stat-sub { color: var(--text-muted); font-size: 12px; }
 .stat-tile[data-tone='good'] .stat-value { color: var(--good-text); }
 .stat-tile[data-tone='bad'] .stat-value { color: var(--bad-text); }

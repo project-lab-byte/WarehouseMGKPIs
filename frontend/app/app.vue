@@ -8,12 +8,16 @@ useSeoMeta({ title: 'WarehouseMGKPIs · Extrema DC' })
 const catalog = indicatorAreas.flatMap(area =>
   area.indicators.map(indicator => ({ ...indicator, status: (indicator.status ?? 'awaiting') as IndicatorStatus, areaId: area.id, areaTitle: area.title })),
 )
+const baseURL = useRuntimeConfig().app.baseURL
 const INBOUND = new Set(indicatorAreas.find(a => a.id === 'inbound')!.indicators.map(i => i.id))
 
 const indicatorId = ref<string | null>(null)
 const indicator = computed(() => catalog.find(item => item.id === indicatorId.value))
 const openAreas = ref(new Set(['cancellations', 'inbound', 'data']))
-const menuOpen = ref(false)
+const menuOpen = ref(false) // gaveta no celular
+const collapsed = ref(false) // trilho de ícones no desktop (fica salvo no navegador)
+const flyout = ref<string | null>(null) // área aberta como menu suspenso no modo recolhido
+const isMobile = () => window.matchMedia('(max-width: 760px)').matches
 const pageHeading = useTemplateRef<HTMLElement>('pageHeading')
 
 function fromHash() {
@@ -27,9 +31,32 @@ async function select(id: string | null) {
   history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search)
   indicatorId.value = id
   menuOpen.value = false
+  flyout.value = null
   window.scrollTo({ top: 0 })
   await nextTick()
   pageHeading.value?.focus()
+}
+
+function toggleMenu() {
+  if (isMobile()) {
+    menuOpen.value = !menuOpen.value
+    return
+  }
+  collapsed.value = !collapsed.value
+  flyout.value = null
+  localStorage.setItem('wmk-collapsed', collapsed.value ? '1' : '0')
+}
+
+function onAreaClick(id: string) {
+  if (collapsed.value && !isMobile()) {
+    flyout.value = flyout.value === id ? null : id
+    return
+  }
+  toggleArea(id)
+}
+
+function closeFlyout(event: MouseEvent) {
+  if (flyout.value && !(event.target as HTMLElement).closest('.nav-area')) flyout.value = null
 }
 
 function toggleArea(id: string) {
@@ -40,8 +67,16 @@ function toggleArea(id: string) {
 }
 
 onMounted(() => {
+  collapsed.value = localStorage.getItem('wmk-collapsed') === '1'
   fromHash()
   window.addEventListener('hashchange', fromHash)
+  document.addEventListener('click', closeFlyout)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      flyout.value = null
+      menuOpen.value = false
+    }
+  })
 })
 
 const countByStatus = (status: IndicatorStatus) => catalog.filter(i => i.status === status && i.areaId !== 'data').length
@@ -56,23 +91,30 @@ const statusLabel: Record<IndicatorStatus, string> = { live: 'Validated', partia
 </script>
 
 <template>
-  <div class="workspace" :class="{ 'menu-open': menuOpen }">
-    <aside class="sidebar" aria-label="Dashboard navigation">
-      <div class="brand">
-        <button class="brand-button" type="button" @click="select(null)">
-          <span class="brand-mark" aria-hidden="true">W</span>
-          <span><strong>WarehouseMGKPIs</strong><small>Extrema Distribution Center</small></span>
-        </button>
-        <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Menu" @click="menuOpen = !menuOpen">☰</button>
-      </div>
+  <div class="workspace" :class="{ 'menu-open': menuOpen, collapsed }">
+    <div v-if="menuOpen" class="scrim" aria-hidden="true" @click="menuOpen = false" />
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard navigation">
+      <button class="brand" type="button" title="Overview" @click="select(null)">
+        <img class="brand-mark" :src="`${baseURL}favicon.svg`" alt="" width="34" height="34">
+        <span class="brand-text"><strong>WarehouseMGKPIs</strong><small>Extrema Distribution Center</small></span>
+      </button>
 
       <nav class="nav">
-        <button class="nav-item home" type="button" :aria-current="indicatorId === null ? 'page' : undefined" @click="select(null)">Overview</button>
-        <div v-for="area in indicatorAreas" :key="area.id" class="nav-area">
-          <button class="nav-area-title" type="button" :aria-expanded="openAreas.has(area.id)" @click="toggleArea(area.id)">
-            {{ area.title }}<span aria-hidden="true">{{ openAreas.has(area.id) ? '−' : '+' }}</span>
+        <button class="nav-row" type="button" title="Overview" :aria-current="indicatorId === null ? 'page' : undefined" @click="select(null)">
+          <AreaIcon name="overview" /><span class="lbl">Overview</span>
+        </button>
+        <div v-for="area in indicatorAreas" :key="area.id" class="nav-area" :class="{ active: indicator?.areaId === area.id }">
+          <button
+            class="nav-row" type="button" :title="area.title"
+            :aria-expanded="collapsed ? flyout === area.id : openAreas.has(area.id)"
+            @click.stop="onAreaClick(area.id)"
+          >
+            <AreaIcon :name="area.id" /><span class="lbl">{{ area.title }}</span>
+            <span class="count lbl">{{ area.indicators.length }}</span>
+            <AreaIcon name="chevron" class="chev lbl" :class="{ open: openAreas.has(area.id) }" />
           </button>
-          <div v-show="openAreas.has(area.id)">
+          <div v-show="collapsed ? flyout === area.id : openAreas.has(area.id)" class="sub" :class="{ flyout: collapsed }">
+            <p v-if="collapsed" class="flyout-title">{{ area.title }}</p>
             <button
               v-for="item in area.indicators" :key="item.id" class="nav-item" type="button"
               :aria-current="indicatorId === item.id ? 'page' : undefined" @click="select(item.id)"
@@ -82,11 +124,14 @@ const statusLabel: Record<IndicatorStatus, string> = { live: 'Validated', partia
           </div>
         </div>
       </nav>
-      <p class="legend"><span class="dot" data-status="live" /> validated <span class="dot" data-status="partial" /> provisional <span class="dot" data-status="awaiting" /> awaiting data</p>
+      <p class="legend lbl"><span class="dot" data-status="live" /> validated <span class="dot" data-status="partial" /> provisional <span class="dot" data-status="awaiting" /> awaiting</p>
     </aside>
 
     <main class="content">
       <header class="page-header">
+        <button class="hamburger" type="button" aria-controls="sidebar" :aria-expanded="!collapsed" title="Collapse / expand menu" @click.stop="toggleMenu">
+          <AreaIcon name="menu" />
+        </button>
         <p>{{ indicator ? indicator.areaTitle : 'Warehouse MG KPIs · Extrema Distribution Center' }}</p>
         <h1 ref="pageHeading" tabindex="-1">{{ indicator ? indicator.title : 'Operations overview' }}</h1>
         <span v-if="indicator" class="chip" :data-status="indicator.status">{{ statusLabel[indicator.status] }}</span>
@@ -166,33 +211,57 @@ body { margin: 0; }
 button, input { font: inherit; }
 :focus-visible { outline: 2px solid #257de0; outline-offset: 2px; }
 
-.workspace { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100dvh; }
+.workspace { --side-w: 264px; display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100dvh; transition: grid-template-columns .2s ease; }
+.workspace.collapsed { --side-w: 72px; }
 
 .sidebar {
-  position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh; overflow-y: auto;
-  padding: 16px 12px; background: var(--side); color: var(--side-ink);
+  position: sticky; top: 0; z-index: 30; display: flex; flex-direction: column; height: 100dvh;
+  padding: 14px 12px; background: var(--side); color: var(--side-ink);
 }
-.brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-.brand-button { display: flex; align-items: center; gap: 10px; padding: 4px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
-.brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 9px; background: #257de0; font-weight: 800; }
-.brand-button strong { display: block; font-size: 15px; letter-spacing: -0.01em; }
-.brand-button small { display: block; color: #9fb6d1; font-size: 11.5px; }
-.menu-toggle { display: none; border: 0; background: none; color: #fff; font-size: 22px; cursor: pointer; }
+.workspace:not(.collapsed) .sidebar { overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; padding: 4px; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.brand-mark { flex: none; border-radius: 9px; }
+.brand-text strong { display: block; font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+.brand-text small { display: block; color: #9fb6d1; font-size: 11.5px; white-space: nowrap; }
 
 .nav { display: flex; flex-direction: column; gap: 2px; }
-.nav-area { margin-top: 10px; }
-.nav-area-title {
-  display: flex; width: 100%; justify-content: space-between; padding: 6px 10px; border: 0; background: none;
-  color: #8fa9c7; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+.nav-area { position: relative; }
+.nav-row {
+  display: flex; width: 100%; align-items: center; gap: 11px; padding: 9px 10px; border: 0; border-radius: 9px;
+  background: none; color: var(--side-ink); font-size: 13.5px; font-weight: 550; text-align: left; cursor: pointer;
 }
+.nav-row:hover { background: #143a66; }
+.nav-row[aria-current='page'], .nav-area.active > .nav-row { background: var(--side-active); color: #fff; }
+.nav-row .lbl:first-of-type { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.count { padding: 0 7px; border-radius: 99px; background: #ffffff14; color: #9fb6d1; font-size: 11px; font-weight: 600; line-height: 18px; }
+.chev { width: 15px !important; height: 15px !important; color: #8fa9c7; transition: transform .15s; }
+.chev.open { transform: rotate(90deg); }
+
+.sub { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px 20px; padding-left: 10px; border-left: 1px solid #ffffff1f; }
 .nav-item {
-  display: flex; width: 100%; align-items: center; gap: 9px; padding: 7px 10px; border: 0; border-radius: 8px;
-  background: none; color: var(--side-ink); font-size: 13.5px; text-align: left; cursor: pointer;
+  display: flex; width: 100%; align-items: center; gap: 9px; padding: 6px 9px; border: 0; border-radius: 7px;
+  background: none; color: #c3d3e6; font-size: 13px; text-align: left; cursor: pointer;
 }
-.nav-item:hover { background: #143a66; }
-.nav-item[aria-current='page'] { background: var(--side-active); color: #fff; font-weight: 600; }
-.nav-item.home { font-weight: 600; }
+.nav-item:hover { background: #143a66; color: #fff; }
+.nav-item[aria-current='page'] { background: #ffffff1a; color: #fff; font-weight: 600; }
 .legend { margin: auto 0 0; padding: 14px 8px 0; color: #8fa9c7; font-size: 11px; line-height: 1.8; }
+
+/* trilho recolhido: só ícones; a área abre como menu suspenso ao lado */
+.collapsed .brand { justify-content: center; padding: 4px 0; }
+.collapsed .lbl, .collapsed .brand-text { display: none; }
+.collapsed .nav-row { justify-content: center; padding: 10px 0; }
+.sub.flyout {
+  position: absolute; top: 0; left: calc(100% + 10px); z-index: 40; min-width: 250px; margin: 0; padding: 8px;
+  border: 1px solid #ffffff14; border-radius: 12px; background: #0f3359; box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+.flyout-title { margin: 2px 6px 6px; color: #8fa9c7; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+.hamburger {
+  display: grid; width: 38px; height: 38px; place-items: center; margin: 0 0 10px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface-1); color: var(--text-secondary); cursor: pointer; box-shadow: var(--shadow);
+}
+.hamburger:hover { color: var(--text-primary); }
+.scrim { display: none; }
 
 .dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #6b7a8c; }
 .dot[data-status='live'] { background: #0aac23; }
@@ -209,8 +278,9 @@ button, input { font: inherit; }
 
 .view { display: flex; flex-direction: column; gap: 16px; }
 .view > .status-note { margin: 0; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.tile-link { padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tile-link { display: flex; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.tile-link > .stat-tile { flex: 1; }
 .tile-link:hover .stat-tile { border-color: #9dc8f7; }
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid-2.wide-left { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
@@ -230,12 +300,16 @@ button, input { font: inherit; }
   .grid-2, .grid-2.wide-left { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .workspace { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: sticky; z-index: 5; height: auto; max-height: 100dvh; padding: 10px 12px; }
-  .brand { margin: 0; }
-  .menu-toggle { display: block; }
-  .sidebar .nav, .sidebar .legend { display: none; }
-  .menu-open .sidebar .nav, .menu-open .sidebar .legend { display: flex; }
-  .menu-open .sidebar .legend { display: block; }
+  .workspace, .workspace.collapsed { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: 270px; overflow-y: auto; transform: translateX(-100%);
+    visibility: hidden; transition: transform .2s ease;
+  }
+  .menu-open .sidebar { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, .35); }
+  .collapsed .lbl, .collapsed .brand-text { display: revert; }
+  .collapsed .nav-row { justify-content: flex-start; padding: 9px 10px; }
+  .collapsed .brand { justify-content: flex-start; }
+  .scrim { position: fixed; inset: 0; z-index: 20; display: block; background: rgba(13, 43, 78, .35); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 </style>
