@@ -13,7 +13,7 @@ Indicadores logísticos do CD Extrema (Midea Carrier / Buiatte). O backend em Py
 cd frontend; npm run dev                                   # painel local (copia ../outputs/*/*.json para public/data)
 ```
 
-Publicação: `origin` é o fork privado (troca de código com o Rafa). O site sai do repositório público `publico` = project-lab-byte/WarehouseMGKPIs, via `bash scripts/publicar.sh "mensagem"`: um commit por publicação, sem histórico, assinado como project-lab-byte. O push na `main` do público dispara `.github/workflows/pages.yml` (Nuxt estático, `ssr: false`) → https://project-lab-byte.github.io/WarehouseMGKPIs/. Os JSON de `outputs/` precisam estar commitados. No Git Bash, um build local com caminho base precisa de `MSYS_NO_PATHCONV=1 NUXT_APP_BASE_URL=/WarehouseMGKPIs/`.
+Repositório: `origin` = project-lab-byte/WarehouseMGKPIs (público, principal). Commits deste repo usam a identidade `project-lab-byte` (config local), nunca o e-mail pessoal. Push na `main` → `.github/workflows/pages.yml` gera o site estático (Nuxt, `ssr: false`) → https://project-lab-byte.github.io/WarehouseMGKPIs/. Os JSON de `outputs/` precisam estar commitados. No Git Bash, um build local com caminho base precisa de `MSYS_NO_PATHCONV=1 NUXT_APP_BASE_URL=/WarehouseMGKPIs/`. A branch local `historico-completo` guarda o histórico antigo (commits do Rafa) para uma integração futura com o repositório dele: não enviar ao público.
 
 ## Convenções
 
