@@ -31,3 +31,11 @@ Repositório: `origin` = project-lab-byte/WarehouseMGKPIs (público, principal).
 - Painel: `frontend/app/app.vue` (shell e home), `components/views/*View.vue` (uma por área), status de cada KPI em `app/data/indicator-catalog.ts` (`live`, `partial`, `awaiting`)
 - Regras do Recebimento: `config/recebimento.yaml` · cálculo: `src/indicators/kpis/recebimento.py`
 - Referência visual: projeto irmão `../Cockpit Marketplace` (`css/styles.css`, sidebar `#0d2b4e`)
+
+## Economia de tokens (regras de trabalho)
+
+- Uma sessão por tarefa (um KPI, um ajuste de tela). O contexto do projeto está aqui e na memória: não reexplore o repositório.
+- Leia só o trecho necessário (`Grep`, `offset/limit`). Edite com `Edit`, sem reescrever arquivos inteiros. Bases brutas: só `indicators perfil`.
+- Verificação visual só no fim, e só se pedida: prefira `get_page_text`/`read_page` a prints. Para checar o build, use `npm run generate` e `pytest -q` com a saída filtrada (`| tail`).
+- Respostas curtas em pt-BR: o que mudou, o que falta, uma pergunta se houver decisão.
+- Não carregue skills de processo longas (brainstorming, writing-plans, TDD do superpowers) para tarefas de rotina. O ciclo deste projeto já está acima.

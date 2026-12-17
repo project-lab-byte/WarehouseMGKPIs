@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./Indicador_Recebimento/**)",
+      "Read(./data/raw/**)",
+      "Read(./data/historico/**)",
+      "Read(./frontend/node_modules/**)",
+      "Read(./frontend/.output/**)",
+      "Read(./frontend/.nuxt/**)",
+      "Read(./frontend/package-lock.json)"
+    ]
+  }
+}
